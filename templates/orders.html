@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Orders</h2>
+
+{% for order in orders %}
+<div class="item">
+
+    <h3>Order #{{ order.order_id }}</h3>
+
+    <p>Student: {{ order.username }}</p>
+
+    <p>Meals: <span dir="auto">{{ order.meals }}</span></p>
+
+    <p>Pickup: {{ order.pickup_time }}</p>
+
+    <p>Status: <strong>{{ order.order_status }}</strong></p>
+
+    {% if session.get('role') == 'Student' and order.order_status == 'Pending' %}
+    <form method="POST"
+          action="{{ url_for('cancel', order_id=order.order_id) }}">
+        <button type="submit">Cancel Order</button>
+    </form>
+    {% endif %}
+
+    {% if session.get('role') == 'Staff' %}
+    <form method="POST"
+          action="{{ url_for('change_status', order_id=order.order_id) }}">
+
+        <select name="order_status">
+            <option>Preparing</option>
+            <option>Ready</option>
+            <option>Completed</option>
+        </select>
+
+        <button type="submit">Update Status</button>
+    </form>
+    {% endif %}
+
+</div>
+
+{% else %}
+<p>No orders found.</p>
+{% endfor %}
+
+{% endblock %}
