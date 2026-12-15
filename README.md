@@ -125,14 +125,5 @@ The test files are organized inside the `tests/` directory.
 | Njoud Khalaf Jumaa Al-Masalha | Frontend UI & User Flows |
 | Tabarak Zakaria Fakhri Ahmad | Testing, QA & Documentation |
 
-## Course Information
 
-- **Course:** Software Engineering (901341)
-- **University:** Al al-Bayt University
-- **Instructor:** Prof. Omar Shatanwi
-- **Project:** QuickBite
-- **Stage:** Stage 3 – Implementation & Testing
 
----
-
-This project was developed as a team effort as part of our Software Engineering course. Our goal was to apply what we learned about software design, databases, implementation, and testing to solve a practical problem in the university environment.
