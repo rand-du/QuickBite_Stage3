@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Available Menu</h2>
+
+<form method="GET">
+    <input name="search" placeholder="Search meals"
+           value="{{ search }}">
+    <button type="submit">Search</button>
+</form>
+
+{% for item in items %}
+<div class="item">
+
+    <h3 dir="auto">{{ item.item_name }}</h3>
+
+    <p dir="auto">{{ item.description }}</p>
+
+    <p>Price: {{ "%.2f"|format(item.price) }}</p>
+
+    <p>Status: {{ item.availability }}</p>
+
+    {% if item.availability == 'Available' and session.get('role') == 'Student' %}
+
+    <form method="POST">
+        <input type="hidden" name="item_id" value="{{ item.item_id }}">
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" value="1" required>
+
+        <label>Pickup time</label>
+        <input type="datetime-local" name="pickup_time" required>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% else %}
+<p>No meals found.</p>
+{% endfor %}
+
+{% endblock %}
